@@ -33,11 +33,18 @@ import javax.swing.JPasswordField;
 import javax.swing.JScrollBar;
 import javax.swing.JToggleButton;
 
+import javax.sound.sampled.*;
+import java.io.*;
+import javax.swing.JProgressBar;
+
+
 public class cartaoFrame extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JTextField textNome;
+	private Clip clip;
+
 
 	/**
 	 * Launch the application.
@@ -241,9 +248,33 @@ public class cartaoFrame extends JFrame {
 		slider.setBounds(419, 260, 200, 26);
 		contentPane.add(slider);
 		
-		JToggleButton tglbtnNewToggleButton = new JToggleButton("New toggle button");
-		tglbtnNewToggleButton.setBounds(84, 460, 121, 23);
+		JToggleButton tglbtnNewToggleButton = new JToggleButton("ativar musica");
+		tglbtnNewToggleButton.setBounds(475, 15, 121, 23);
+
+		tglbtnNewToggleButton.addActionListener(e -> {
+		    if (tglbtnNewToggleButton.isSelected()) {
+		        try {
+		            if (clip == null || !clip.isOpen()) {
+		                AudioInputStream audioStream = AudioSystem.getAudioInputStream(
+		                    getClass().getResource("/projetofinal/nugget.wav")
+		                );
+		                clip = AudioSystem.getClip();
+		                clip.open(audioStream);
+		            }
+		            clip.loop(Clip.LOOP_CONTINUOUSLY); // toca em loop
+		        } catch (Exception ex) {
+		            ex.printStackTrace();
+		            JOptionPane.showMessageDialog(this, "Erro ao tocar música!");
+		        }
+		    } else {
+		        if (clip != null && clip.isRunning()) {
+		            clip.stop();
+		        }
+		    }
+		});
+
 		contentPane.add(tglbtnNewToggleButton);
+
 
 	}
 }
